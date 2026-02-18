@@ -151,6 +151,7 @@ const App = () => {
                         <MessageSquare size={18} />Inbox
                         {MESSAGES.some(m => m.unread) && <span style={{ position: 'absolute', top: -4, right: -4, width: 8, height: 8, background: 'var(--accent)', borderRadius: '50%' }}></span>}
                     </button>
+                    <button onClick={() => setActiveTab('identity')} className={`btn ${activeTab === 'identity' ? 'text' : 'text-muted'}`} style={{ background: 'transparent', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Fingerprint size={18} />Identity</button>
                     <button onClick={() => setActiveTab('activity')} className={`btn ${activeTab === 'activity' ? 'text' : 'text-muted'}`} style={{ background: 'transparent', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><History size={18} />Logs</button>
                 </div>
 
@@ -234,6 +235,131 @@ const App = () => {
                                             <div className="text-muted" style={{ fontSize: '0.8125rem' }}>{log.detail}</div>
                                         </div>
                                         <div className="text-muted" style={{ fontSize: '0.75rem' }}>{log.time}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {activeTab === 'identity' && (
+                    <div className="animate-fade-in">
+                        <header style={{ marginBottom: '2.5rem' }}>
+                            <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Mobile <span className="gradient-text">Identity Key</span></h1>
+                            <p style={{ color: 'var(--text-muted)' }}>Hardware-backed biometric authentication for instant government services.</p>
+                        </header>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '2rem' }}>
+                            <div className="card glass" style={{ padding: '2rem' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginBottom: '2.5rem' }}>
+                                    <div style={{
+                                        width: '64px',
+                                        height: '64px',
+                                        background: 'rgba(37, 99, 235, 0.1)',
+                                        borderRadius: '16px',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        color: 'var(--primary)'
+                                    }}>
+                                        <Fingerprint size={32} />
+                                    </div>
+                                    <div>
+                                        <h3 style={{ margin: 0 }}>iPhone 15 Pro - "Laura's Key"</h3>
+                                        <p style={{ margin: 0, color: 'var(--success)', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                                            <span style={{ width: 8, height: 8, background: 'var(--success)', borderRadius: '50%' }}></span>
+                                            Active & Secure In Secure Enclave
+                                        </p>
+                                    </div>
+                                    <button className="btn btn-secondary" style={{ marginLeft: 'auto' }}>Re-Sync</button>
+                                </div>
+
+                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                                    <div className="card" style={{ background: 'var(--surface-lighter)', border: 'none' }}>
+                                        <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', marginBottom: '1rem' }}>
+                                            <ShieldCheck size={16} className="text-primary" /> Security Features
+                                        </h4>
+                                        <ul style={{ listStyle: 'none', padding: 0, fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
+                                            <li style={{ marginBottom: '0.5rem' }}>• Hardware-Backed AES-256</li>
+                                            <li style={{ marginBottom: '0.5rem' }}>• Biometric-Only Activation</li>
+                                            <li>• Zero-Knowledge Auth</li>
+                                        </ul>
+                                    </div>
+                                    <div className="card" style={{ background: 'var(--surface-lighter)', border: 'none' }}>
+                                        <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', marginBottom: '1rem' }}>
+                                            <Zap size={16} className="text-accent" /> Rapid Scans
+                                        </h4>
+                                        <ul style={{ listStyle: 'none', padding: 0, fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
+                                            <li style={{ marginBottom: '0.5rem' }}>• QR One-Touch Login</li>
+                                            <li style={{ marginBottom: '0.5rem' }}>• NFC Offline Proofs</li>
+                                            <li>• Multi-Agency Sync</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="card glass" style={{ padding: '1.5rem' }}>
+                                <h4 style={{ marginBottom: '1.5rem' }}>Identity Settings</h4>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                    {[
+                                        { label: 'Require Biometrics', desc: 'Ask for FaceID on every auth', default: true },
+                                        { label: 'Cloud Backup', desc: 'Encrypted shard in Vault', default: true },
+                                        { label: 'Offline Mode', desc: 'Secure proof via Bluetooth', default: false },
+                                    ].map((item, i) => (
+                                        <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                            <div>
+                                                <div style={{ fontSize: '0.875rem', fontWeight: 600 }}>{item.label}</div>
+                                                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{item.desc}</div>
+                                            </div>
+                                            <div style={{
+                                                width: '40px',
+                                                height: '20px',
+                                                background: item.default ? 'var(--primary)' : 'var(--border)',
+                                                borderRadius: '10px',
+                                                position: 'relative'
+                                            }}>
+                                                <div style={{
+                                                    width: '16px',
+                                                    height: '16px',
+                                                    background: 'white',
+                                                    borderRadius: '50%',
+                                                    position: 'absolute',
+                                                    top: '2px',
+                                                    left: item.default ? '22px' : '2px',
+                                                    transition: 'all 0.2s'
+                                                }}></div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                    <button className="btn btn-secondary" style={{ marginTop: '1.5rem', color: 'var(--error)', borderColor: 'rgba(239, 68, 68, 0.2)', width: '100%' }}>
+                                        <ShieldAlert size={16} /> Revoke All Access
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="card glass" style={{ marginTop: '2rem' }}>
+                            <h3 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                <Clock size={20} className="text-primary" /> Recent Identity Auth
+                            </h3>
+                            <div style={{ display: 'flex', flexDirection: 'column' }}>
+                                {[
+                                    { app: 'GovEngine Dashboard', action: 'NFC Pair', time: '10 mins ago', status: 'Success' },
+                                    { app: 'Dept. of Commerce', action: 'Vault Unlock', time: '2 hours ago', status: 'Success' },
+                                    { app: 'Airport Checkpoint-B', action: 'Identity Proof', time: 'Yesterday', status: 'Success' }
+                                ].map((auth, i) => (
+                                    <div key={i} style={{
+                                        padding: '1rem 0',
+                                        borderBottom: i === 2 ? 'none' : '1px solid var(--border)',
+                                        display: 'flex',
+                                        justifyContent: 'space-between',
+                                        alignItems: 'center'
+                                    }}>
+                                        <div>
+                                            <div style={{ fontWeight: 600 }}>{auth.app}</div>
+                                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{auth.action} • {auth.time}</div>
+                                        </div>
+                                        <div className="badge badge-success">{auth.status}</div>
                                     </div>
                                 ))}
                             </div>
